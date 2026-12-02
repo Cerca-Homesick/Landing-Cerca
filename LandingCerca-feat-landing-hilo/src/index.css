@@ -276,23 +276,32 @@ body::after {
   background: var(--ink);
   color: var(--beige);
 }
-/* En pantallas angostas caben las tres piezas solo si el botón se compacta. */
+.eula-link__short {
+  display: none;
+}
+/* En pantallas angostas caben las piezas del encabezado solo si se compactan. */
 @media (width <= 430px) {
   .site-header__end {
-    gap: 8px;
+    gap: 6px;
   }
   .lang-switch button {
     min-width: 34px;
     padding: 0 6px;
   }
   .site-header__end .btn--small {
-    padding: 0 12px;
+    padding: 0 10px;
     font-size: 0.84rem;
   }
+  .eula-link__full {
+    display: none;
+  }
+  .eula-link__short {
+    display: inline;
+  }
 }
-/* En pantallas muy angostas el botón del encabezado sobra: el del inicio ya está a la vista. */
+/* En pantallas muy angostas se prioriza el enlace EULA sobre el CTA redundante. */
 @media (width <= 359px) {
-  .site-header__end .btn--small {
+  .site-header__end > .btn--small:not(.eula-link) {
     display: none;
   }
 }
@@ -1349,6 +1358,36 @@ body::after {
   width: clamp(72px, 16vw, 96px);
   color: #12263acc;
   rotate: 14deg;
+}
+.contact {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding-block: 0 clamp(80px, 12vh, 120px);
+}
+.contact__card {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 660px;
+  min-width: 0;
+  padding: clamp(24px, 6vw, 48px);
+  border-radius: var(--radius-sheet);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+  text-align: center;
+}
+.contact__card .line {
+  margin: 0;
+}
+.contact__email {
+  max-width: 100%;
+  color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 .footer {
   background: var(--deep);

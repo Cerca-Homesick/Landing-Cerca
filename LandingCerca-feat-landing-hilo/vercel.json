@@ -5,5 +5,9 @@
       "headers": [{ "key": "Content-Type", "value": "application/json" }]
     }
   ],
-  "rewrites": [{ "source": "/i/:code", "destination": "/i/index.html" }]
+  "rewrites": [
+    { "source": "/eula", "destination": "/index.html" },
+    { "source": "/eula/", "destination": "/index.html" },
+    { "source": "/i/:code", "destination": "/i/index.html" }
+  ]
 }

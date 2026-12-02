@@ -7,6 +7,7 @@ import { SIGNUP_MESSAGE, SIGNUP_PARAM, SIGNUP_VALUE } from './config'
 import { COPY } from './copy'
 import { detectLang } from './i18n'
 import { LangProvider } from './LangProvider'
+import Eula from './Eula'
 
 const params = new URLSearchParams(window.location.search)
 const confirmed = params.get(SIGNUP_PARAM) === SIGNUP_VALUE
@@ -29,7 +30,7 @@ if (confirmed && window.parent !== window) {
   createRoot(root).render(
     <StrictMode>
       <LangProvider>
-        <App confirmed={confirmed} />
+        {/^\/eula\/?$/.test(window.location.pathname) ? <Eula /> : <App confirmed={confirmed} />}
       </LangProvider>
     </StrictMode>,
   )

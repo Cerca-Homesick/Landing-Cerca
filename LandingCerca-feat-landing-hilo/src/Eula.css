@@ -1,0 +1,84 @@
+.eula-wrap {
+  min-height: 100vh;
+  background: var(--sky);
+  padding: 24px 16px 64px;
+}
+
+.eula-header {
+  max-width: 860px;
+  margin: 0 auto 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eula-logo {
+  color: var(--ink);
+}
+
+.eula-back {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 0 16px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.eula-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius-sheet);
+  padding: 40px 40px 0;
+  line-height: 1.65;
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+
+.eula-card h1 {
+  margin: 0 0 4px;
+  font: 2rem/1.2 var(--display);
+}
+.eula-card h2 {
+  margin: 2rem 0 0.5rem;
+  font: 1.4rem/1.3 var(--serif);
+}
+.eula-card h3 {
+  margin: 1.2rem 0 0.3rem;
+  font: 1.1rem/1.4 var(--sans);
+  font-weight: 700;
+}
+.eula-card a {
+  color: var(--tomato);
+  font-weight: 700;
+}
+.eula-updated {
+  font-size: 0.85rem;
+  color: var(--ink-75);
+}
+
+.eula-stripe {
+  height: 14px;
+  margin: 40px -40px 0;
+  background: repeating-linear-gradient(
+    -45deg, var(--tomato) 0 14px, var(--cream) 14px 24px, var(--deep) 24px 38px, var(--cream) 38px 48px
+  );
+}
+
+@media (max-width: 600px) {
+  .eula-card { padding: 24px 20px 0; }
+  .eula-stripe { margin: 32px -20px 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eula-back:hover {
+    background: var(--tint-hover);
+  }
+}

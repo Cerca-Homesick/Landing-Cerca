@@ -16,6 +16,8 @@ const es = {
   lang: { label: 'Idioma', es: 'Español', en: 'English' },
   skip: 'Saltar al contenido',
   home: `${BRAND_NAME}, inicio`,
+  eula: 'Acuerdo de licencia de usuario final',
+  eulaShort: 'EULA',
   headerCta: 'Lista de espera',
   hero: {
     title: '¿Extrañas a alguien?',
@@ -90,6 +92,12 @@ const es = {
     postmarkRing: `LISTA DE ESPERA · ${BRAND_NAME} · `,
     postmarkCenter: 'AQUÍ',
   },
+  contact: {
+    heading: 'Hablemos',
+    message: '¿Tienes preguntas, ideas o comentarios? Escríbenos.',
+    email: 'cercahomesick@gmail.com',
+    cta: 'Escríbenos',
+  },
   footer: 'Una app para iPhone en desarrollo. Personas, lugares, horas e ilustraciones son datos de ejemplo.',
   waitlist: {
     title: `Lista de espera de ${BRAND_NAME}`,
@@ -129,6 +137,8 @@ const en: Copy = {
   lang: { label: 'Language', es: 'Español', en: 'English' },
   skip: 'Skip to content',
   home: `${BRAND_NAME}, home`,
+  eula: 'End-User License Agreement',
+  eulaShort: 'EULA',
   headerCta: 'Waitlist',
   hero: {
     title: 'Missing someone?',
@@ -202,6 +212,12 @@ const en: Copy = {
     cta: 'Join the waitlist',
     postmarkRing: `WAITLIST · ${BRAND_NAME} · `,
     postmarkCenter: 'HERE',
+  },
+  contact: {
+    heading: 'Say hello',
+    message: 'Questions, ideas or feedback? Write to us.',
+    email: 'cercahomesick@gmail.com',
+    cta: 'Write to us',
   },
   footer: 'An iPhone app in development. People, places, times and illustrations are sample data.',
   waitlist: {
