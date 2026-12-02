@@ -8,7 +8,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const copy = COPY[lang]
     document.documentElement.lang = copy.htmlLang
-    document.title = copy.meta.title
+    if (!/^\/eula\/?$/.test(window.location.pathname)) document.title = copy.meta.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', copy.meta.description)
     const url = new URL(window.location.href)
     if (url.searchParams.has(LANG_PARAM)) {

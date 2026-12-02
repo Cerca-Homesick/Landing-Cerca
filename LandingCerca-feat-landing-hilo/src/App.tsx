@@ -26,6 +26,10 @@ export default function App({ confirmed = false }: { confirmed?: boolean }) {
         </a>
         <div className="site-header__end">
           <LangSwitch />
+          <a className="btn btn--small eula-link" href="/eula" aria-label={t.eula}>
+            <span className="eula-link__full" aria-hidden="true">{t.eula}</span>
+            <span className="eula-link__short" aria-hidden="true">{t.eulaShort}</span>
+          </a>
           <WaitlistButton location="header" variant="small">
             {t.headerCta}
           </WaitlistButton>
@@ -208,6 +212,21 @@ function Journey() {
               <div className="ticket__postmark" aria-hidden="true">
                 <Postmark ring={t.final.postmarkRing} center={t.final.postmarkCenter} />
               </div>
+            </div>
+          </section>
+
+          <section className="contact wrap" aria-labelledby="contact-title">
+            <div className="contact__card">
+              <h2 id="contact-title" className="line">
+                {t.contact.heading}
+              </h2>
+              <p>{t.contact.message}</p>
+              <a className="contact__email" href={`mailto:${t.contact.email}`}>
+                {t.contact.email}
+              </a>
+              <a className="btn btn--primary" href={`mailto:${t.contact.email}`}>
+                {t.contact.cta}
+              </a>
             </div>
           </section>
         </div>
