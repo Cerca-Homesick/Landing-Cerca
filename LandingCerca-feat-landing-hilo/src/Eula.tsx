@@ -16,7 +16,7 @@ export default function Eula() {
 
       <main className="eula-card">
         <h1>End-User License Agreement (“Agreement”)</h1>
-        <p className="eula-updated">Last updated: May 21, 2021</p>
+        <p className="eula-updated">Last updated: December 2, 2026</p>
         <p>
           Please read this End-User License Agreement carefully before clicking the
           “I Agree” button, downloading or using the app.
@@ -33,8 +33,8 @@ export default function Eula() {
         <p>For the purposes of this End-User License Agreement:</p>
         <ul>
           <li><strong>Agreement</strong> means this End-User License Agreement that forms the entire agreement between You and the Company regarding the use of the Application. This Agreement has been created with the help of the EULA Generator.</li>
-          <li><strong>Application</strong> means the software program provided by the Company downloaded by You to a Device, named Lumi Lumi</li>
-          <li><strong>Company</strong> (referred to as either “the Company”, “We”, “Us” or “Our” in this Agreement) refers to Lumi Lumi.</li>
+          <li><strong>Application</strong> means the software program provided by the Company downloaded by You to a Device, named Cerca: Homesick</li>
+          <li><strong>Company</strong> (referred to as either “the Company”, “We”, “Us” or “Our” in this Agreement) refers to Cerca: Homesick.</li>
           <li><strong>Content</strong> refers to content such as text, images, or other information that can be posted, uploaded, linked to or otherwise made available by You, regardless of the form of that content.</li>
           <li><strong>Country</strong> refers to: Illinois, United States</li>
           <li><strong>Device</strong> means any device that can access the Application such as a computer, a cellphone or a digital tablet.</li>
@@ -257,7 +257,7 @@ export default function Eula() {
         <h2>Contact Us</h2>
         <p>If you have any questions about this Agreement, You can contact Us:</p>
         <p>
-          By email: <a href="mailto:eccinchicago@gmail.com">eccinchicago@gmail.com</a>
+          By email: <a href="mailto:cercahomesick@gmail.com">cercahomesick@gmail.com</a>
         </p>
 
         <div className="eula-stripe" aria-hidden="true" />

@@ -26,10 +26,6 @@ export default function App({ confirmed = false }: { confirmed?: boolean }) {
         </a>
         <div className="site-header__end">
           <LangSwitch />
-          <a className="btn btn--small eula-link" href="/eula" aria-label={t.eula}>
-            <span className="eula-link__full" aria-hidden="true">{t.eula}</span>
-            <span className="eula-link__short" aria-hidden="true">{t.eulaShort}</span>
-          </a>
           <WaitlistButton location="header" variant="small">
             {t.headerCta}
           </WaitlistButton>
@@ -224,8 +220,16 @@ function Journey() {
               <a className="contact__email" href={`mailto:${t.contact.email}`}>
                 {t.contact.email}
               </a>
-              <a className="btn btn--primary" href={`mailto:${t.contact.email}`}>
+              <a
+                className="btn btn--primary"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(t.contact.email)}&su=${encodeURIComponent(t.contact.gmailSubject)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t.contact.cta}
+              </a>
+              <a className="contact__email-app" href={`mailto:${t.contact.email}`}>
+                {t.contact.emailApp}
               </a>
             </div>
           </section>
@@ -233,9 +237,21 @@ function Journey() {
       </main>
 
       <footer className="footer">
-        <div className="wrap">
-          <p className="wordmark wordmark--small">{BRAND_NAME}</p>
-          <p>{t.footer}</p>
+        <div className="wrap footer__inner">
+          <a className="wordmark wordmark--small" href="/" aria-label={t.home}>{BRAND_NAME}</a>
+          <div className="footer__content">
+            <div className="footer__credit">
+              <p>{t.footer.creditNames}</p>
+              <p className="footer__copyright">
+                <span>{t.footer.copyrightFirst}</span>
+                <span>{t.footer.copyrightSecond}</span>
+              </p>
+            </div>
+            <nav className="footer__links" aria-label={t.footer.navigation}>
+              <a href="/eula">{t.footer.eula}</a>
+              <a href="/support">{t.footer.support}</a>
+            </nav>
+          </div>
         </div>
       </footer>
     </>

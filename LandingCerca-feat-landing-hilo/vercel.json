@@ -8,6 +8,8 @@
   "rewrites": [
     { "source": "/eula", "destination": "/index.html" },
     { "source": "/eula/", "destination": "/index.html" },
+    { "source": "/support", "destination": "/index.html" },
+    { "source": "/support/", "destination": "/index.html" },
     { "source": "/i/:code", "destination": "/i/index.html" }
   ]
 }
