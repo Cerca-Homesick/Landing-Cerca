@@ -299,13 +299,6 @@ body::after {
     display: inline;
   }
 }
-/* En pantallas muy angostas se prioriza el enlace EULA sobre el CTA redundante. */
-@media (width <= 359px) {
-  .site-header__end > .btn--small:not(.eula-link) {
-    display: none;
-  }
-}
-
 /* ───────── Botones ───────── */
 .btn {
   appearance: none;
@@ -1389,20 +1382,79 @@ body::after {
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+.contact__email-app {
+  max-width: 100%;
+  color: var(--ink-75);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
 .footer {
   background: var(--deep);
   color: var(--beige);
-  font-size: 0.88rem;
-  text-align: center;
+  border-top: 1px solid var(--beige);
+  font-size: 0.78rem;
 }
-.footer .wrap {
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 20px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+.footer__content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  min-width: 0;
+  text-align: right;
+}
+.footer__credit {
   display: grid;
-  justify-items: center;
-  gap: 12px;
-  padding-block: 0 calc(60px + env(safe-area-inset-bottom, 0px));
+  gap: 2px;
+  min-width: 0;
 }
-.footer p:last-child {
-  max-width: 62ch;
+.footer__content p {
+  max-width: 92ch;
+  margin: 0;
+}
+.footer__copyright {
+  white-space: nowrap;
+}
+.footer__copyright span + span {
+  margin-left: 0.35em;
+}
+.footer__links {
+  display: flex;
+  gap: 16px;
+}
+.footer__links a {
+  color: inherit;
+}
+@media (max-width: 600px) {
+  .footer__inner,
+  .footer__content {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .footer__inner {
+    gap: 16px;
+  }
+  .footer__content,
+  .footer__content p {
+    width: 100%;
+  }
+  .footer__credit {
+    width: 100%;
+  }
+  .footer__copyright {
+    white-space: normal;
+  }
+  .footer__copyright span {
+    white-space: nowrap;
+  }
 }
 
 /* ───────── Lista de espera (Tally sobre papel beige) ───────── */
