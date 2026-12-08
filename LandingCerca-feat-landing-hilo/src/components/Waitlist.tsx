@@ -224,7 +224,7 @@ export function SignupThanks({ onDismiss }: { onDismiss: () => void }) {
 type WaitlistButtonProps = {
   location: string
   children: ReactNode
-  variant?: 'primary' | 'small'
+  variant?: 'primary' | 'small' | 'final'
 }
 
 export function WaitlistButton({ location, children, variant = 'primary' }: WaitlistButtonProps) {

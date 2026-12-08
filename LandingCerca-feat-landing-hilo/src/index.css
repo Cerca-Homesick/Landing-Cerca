@@ -324,6 +324,45 @@ body::after {
   color: var(--beige);
   box-shadow: var(--shadow-1);
 }
+/* El botón final: rojo de correo aéreo, más grande, con flecha. */
+.btn--final {
+  min-height: 64px;
+  padding: 0 36px;
+  background: var(--tomato);
+  color: var(--beige);
+  font-size: 1.15rem;
+  box-shadow: 0 2px 0 #7a2a1d, var(--shadow-1);
+}
+.btn__arrow {
+  transition: translate 0.2s var(--ease-out);
+}
+@media (hover: hover) {
+  .btn--final:hover {
+    background: #a63b29;
+  }
+  .btn--final:hover .btn__arrow {
+    translate: 4px 0;
+  }
+}
+.btn--final:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket.is-seen .btn--final {
+    animation: final-pulse 0.9s var(--ease-out) 0.3s 1;
+  }
+}
+@keyframes final-pulse {
+  0% { scale: 1; box-shadow: 0 2px 0 #7a2a1d, var(--shadow-1), 0 0 0 0 #bb443066; }
+  40% { scale: 1.06; }
+  100% { scale: 1; box-shadow: 0 2px 0 #7a2a1d, var(--shadow-1), 0 0 0 18px #bb443000; }
+}
+.ticket__note {
+  margin: -10px 0 0;
+  color: var(--ink-75);
+  font-size: 0.85rem;
+}
 .btn--small {
   min-height: 42px;
   padding: 0 18px;

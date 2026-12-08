@@ -89,6 +89,7 @@ const es = {
   final: {
     line: 'Lo próximo que compartas puede empezar aquí.',
     cta: 'Unirme a la lista',
+    note: 'Gratis · Solo te escribimos cuando salga',
     postmarkRing: `LISTA DE ESPERA · ${BRAND_NAME} · `,
     postmarkCenter: 'AQUÍ',
   },
@@ -260,6 +261,7 @@ const en: Copy = {
   final: {
     line: 'The next thing you share could start here.',
     cta: 'Join the waitlist',
+    note: 'Free · We only write when it launches',
     postmarkRing: `WAITLIST · ${BRAND_NAME} · `,
     postmarkCenter: 'HERE',
   },

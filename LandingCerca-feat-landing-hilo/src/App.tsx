@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Album } from './components/Album'
 import { Envelope } from './components/Envelope'
 import { Flight } from './components/Flight'
@@ -86,6 +86,20 @@ function Clouds() {
 
 function Journey() {
   const journeyRef = useRef<HTMLElement>(null)
+  const ticketRef = useRef<HTMLDivElement>(null)
+
+  // El botón final late una sola vez cuando el sobre entra en pantalla.
+  useEffect(() => {
+    const ticket = ticketRef.current
+    if (!ticket) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      ticket.classList.add('is-seen')
+      io.disconnect()
+    }, { threshold: 0.6 })
+    io.observe(ticket)
+    return () => io.disconnect()
+  }, [])
   const t = useCopy()
 
   return (
@@ -207,11 +221,15 @@ function Journey() {
           </section>
 
           <section className="wrap destination" aria-labelledby="final-title">
-            <div className="ticket">
+            <div className="ticket" ref={ticketRef}>
               <h2 id="final-title" className="line">
                 {t.final.line}
               </h2>
-              <WaitlistButton location="final">{t.final.cta}</WaitlistButton>
+              <WaitlistButton location="final" variant="final">
+                {t.final.cta}
+                <span className="btn__arrow" aria-hidden="true">→</span>
+              </WaitlistButton>
+              <p className="ticket__note">{t.final.note}</p>
               <div className="ticket__postmark" aria-hidden="true">
                 <Postmark ring={t.final.postmarkRing} center={t.final.postmarkCenter} />
               </div>
