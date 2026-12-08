@@ -11,6 +11,13 @@ import { BRAND_NAME } from './config'
 import { DISTANCE, STATIONS } from './content'
 import { LANGS, useCopy, useLang } from './i18n'
 
+const TEAM = [
+  { name: 'Nancy Silva', linkedin: 'https://www.linkedin.com/in/nancysilvaalvarez/' },
+  { name: 'Alexa Carvajal', linkedin: 'https://www.linkedin.com/in/alexa-lara-carvajal/' },
+  { name: 'Marcelo Sias', linkedin: 'https://www.linkedin.com/in/marcelo-sias/' },
+  { name: 'Joseph Ortega', linkedin: 'https://www.linkedin.com/in/josephortega76543/' },
+]
+
 export default function App({ confirmed = false }: { confirmed?: boolean }) {
   const { lang } = useLang()
   const t = useCopy()
@@ -241,7 +248,15 @@ function Journey() {
           <div className="footer__card">
             <div className="footer__note">
               <p className="footer__signoff">{t.footer.signoff}</p>
-              <p className="footer__names">{t.footer.creditNames}</p>
+              <p className="footer__names">
+                {t.footer.creditLead}{' '}
+                {TEAM.map(({ name, linkedin }, i) => (
+                  <span key={name}>
+                    {i > 0 && (i === TEAM.length - 1 ? ` ${t.footer.creditAnd} ` : ', ')}
+                    <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${t.footer.linkedinOf} ${name}`}>{name}</a>
+                  </span>
+                ))}
+              </p>
               <p className="footer__copyright">
                 <span>{t.footer.copyrightFirst}</span>
                 <span>{t.footer.copyrightSecond}</span>

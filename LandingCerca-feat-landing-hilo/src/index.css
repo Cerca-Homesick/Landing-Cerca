@@ -1431,6 +1431,18 @@ body::after {
   max-width: 46ch;
   font: 1.05rem/1.5 'Iowan Old Style', Georgia, serif;
 }
+.footer__names a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--tomato);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .footer__names a:hover {
+    color: var(--tomato);
+  }
+}
 .footer__copyright {
   align-self: end;
   margin: 8px 0 0;
