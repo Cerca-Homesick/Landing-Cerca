@@ -218,28 +218,6 @@ function Journey() {
             </div>
           </section>
 
-          <section className="contact wrap" aria-labelledby="contact-title">
-            <div className="contact__card">
-              <h2 id="contact-title" className="line">
-                {t.contact.heading}
-              </h2>
-              <p>{t.contact.message}</p>
-              <a className="contact__email" href={`mailto:${t.contact.email}`}>
-                {t.contact.email}
-              </a>
-              <a
-                className="btn btn--primary"
-                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(t.contact.email)}&su=${encodeURIComponent(t.contact.gmailSubject)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.contact.cta}
-              </a>
-              <a className="contact__email-app" href={`mailto:${t.contact.email}`}>
-                {t.contact.emailApp}
-              </a>
-            </div>
-          </section>
         </div>
       </main>
 
@@ -256,6 +234,10 @@ function Journey() {
                     <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${t.footer.linkedinOf} ${name}`}>{name}</a>
                   </span>
                 ))}
+              </p>
+              <p className="footer__ps">
+                {t.contact.ps}{' '}
+                <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
               </p>
               <p className="footer__copyright">
                 <span>{t.footer.copyrightFirst}</span>

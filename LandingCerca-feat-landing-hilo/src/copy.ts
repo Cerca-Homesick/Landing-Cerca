@@ -93,12 +93,8 @@ const es = {
     postmarkCenter: 'AQUÍ',
   },
   contact: {
-    heading: 'Hablemos',
-    message: '¿Tienes preguntas, ideas o comentarios? ¿Encontraste algún error? Cuéntanos.',
+    ps: 'P.D. ¿Preguntas, ideas o encontraste un error? Escríbenos a',
     email: 'cercahomesick@gmail.com',
-    gmailSubject: 'Cerca',
-    emailApp: 'Usar mi app de correo',
-    cta: 'Escríbenos',
   },
   footer: {
     creditLead: 'Hecho por',
@@ -268,12 +264,8 @@ const en: Copy = {
     postmarkCenter: 'HERE',
   },
   contact: {
-    heading: 'Say hello',
-    message: 'Questions, ideas or feedback? Found a bug? Tell us.',
+    ps: 'P.S. Questions, ideas or found a bug? Write to us at',
     email: 'cercahomesick@gmail.com',
-    gmailSubject: 'Cerca',
-    emailApp: 'Use my email app',
-    cta: 'Write to us',
   },
   footer: {
     creditLead: 'Made by',

@@ -1352,46 +1352,10 @@ body::after {
   color: #12263acc;
   rotate: 14deg;
 }
-.contact {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  justify-items: center;
-  padding-block: 0 clamp(80px, 12vh, 120px);
-}
-.contact__card {
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  width: 100%;
-  max-width: 660px;
-  min-width: 0;
-  padding: clamp(24px, 6vw, 48px);
-  border-radius: var(--radius-sheet);
-  background: var(--cream);
-  color: var(--ink);
-  box-shadow: var(--shadow-2);
-  text-align: center;
-}
-.contact__card .line {
-  margin: 0;
-}
-.contact__email {
-  max-width: 100%;
-  color: var(--ink);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.contact__email-app {
-  max-width: 100%;
-  color: var(--ink-75);
-  font-size: 0.85rem;
-  overflow-wrap: anywhere;
-}
 /* ───────── Pie: el reverso de una postal ───────── */
 .footer {
   background: var(--deep);
-  padding-block: 40px calc(32px + env(safe-area-inset-bottom, 0px));
+  padding-block: 0 calc(32px + env(safe-area-inset-bottom, 0px));
 }
 .footer__card {
   position: relative;
@@ -1442,6 +1406,14 @@ body::after {
   .footer__names a:hover {
     color: var(--tomato);
   }
+}
+.footer__ps {
+  margin: 6px 0 0;
+  font: 400 1.35rem/1.25 var(--hand);
+}
+.footer__ps a {
+  color: var(--tomato);
+  overflow-wrap: anywhere;
 }
 .footer__copyright {
   align-self: end;
