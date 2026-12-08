@@ -101,7 +101,7 @@ const es = {
     cta: 'Escríbenos',
   },
   footer: {
-    creditNames: 'Hecho por Nancy Silva, Alexa Carvajal, Arnoldo Marcelo Sias Saucedo y Joseph Ortega',
+    creditNames: 'Hecho por Nancy Silva, Alexa Carvajal, Marcelo Sias y Joseph Ortega',
     copyrightFirst: 'Copyright © 2026 cercahomesick.com.',
     copyrightSecond: 'Todos los derechos reservados.',
     navigation: 'Enlaces del pie de página',
@@ -274,7 +274,7 @@ const en: Copy = {
     cta: 'Write to us',
   },
   footer: {
-    creditNames: 'Made by Nancy Silva, Alexa Carvajal, Arnoldo Marcelo Sias Saucedo and Joseph Ortega',
+    creditNames: 'Made by Nancy Silva, Alexa Carvajal, Marcelo Sias and Joseph Ortega',
     copyrightFirst: 'Copyright © 2026 cercahomesick.com.',
     copyrightSecond: 'All rights reserved.',
     navigation: 'Footer links',

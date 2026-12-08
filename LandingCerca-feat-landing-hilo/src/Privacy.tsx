@@ -6,7 +6,7 @@ import './Eula.css'
 // Política de privacidad de la app (App Store la pide). Si cambia lo que la app recoge,
 // actualiza esto y la fecha. Pendiente: revisión legal.
 const CONTACT = 'cercahomesick@gmail.com'
-const CONTROLLER = 'Arnoldo Marcelo Sias Saucedo'
+const CONTROLLER = 'Marcelo Sias'
 
 type Section = { title: string; body: string[] }
 
