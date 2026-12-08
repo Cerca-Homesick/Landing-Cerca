@@ -107,6 +107,9 @@ const es = {
     navigation: 'Enlaces del pie de página',
     eula: 'Acuerdo de licencia',
     support: 'Soporte',
+    privacy: 'Privacidad',
+    signoff: 'Con cariño, desde lejos,',
+    postmarkRing: 'CERCAHOMESICK.COM · 2026 · ',
   },
   support: {
     title: 'Soporte',
@@ -277,6 +280,9 @@ const en: Copy = {
     navigation: 'Footer links',
     eula: 'EULA',
     support: 'Support',
+    privacy: 'Privacy',
+    signoff: 'With love, from far away,',
+    postmarkRing: 'CERCAHOMESICK.COM · 2026 · ',
   },
   support: {
     title: 'Support',

@@ -237,20 +237,26 @@ function Journey() {
       </main>
 
       <footer className="footer">
-        <div className="wrap footer__inner">
-          <a className="wordmark wordmark--small" href="/" aria-label={t.home}>{BRAND_NAME}</a>
-          <div className="footer__content">
-            <div className="footer__credit">
-              <p>{t.footer.creditNames}</p>
+        <div className="wrap">
+          <div className="footer__card">
+            <div className="footer__note">
+              <p className="footer__signoff">{t.footer.signoff}</p>
+              <p className="footer__names">{t.footer.creditNames}</p>
               <p className="footer__copyright">
                 <span>{t.footer.copyrightFirst}</span>
                 <span>{t.footer.copyrightSecond}</span>
               </p>
             </div>
-            <nav className="footer__links" aria-label={t.footer.navigation}>
-              <a href="/eula">{t.footer.eula}</a>
-              <a href="/support">{t.footer.support}</a>
-            </nav>
+            <div className="footer__address">
+              <div className="footer__mark" aria-hidden="true">
+                <Postmark ring={t.footer.postmarkRing} center={BRAND_NAME} />
+              </div>
+              <nav className="footer__links" aria-label={t.footer.navigation}>
+                <a href="/eula">{t.footer.eula}</a>
+                <a href="/support">{t.footer.support}</a>
+                <a href="/privacy">{t.footer.privacy}</a>
+              </nav>
+            </div>
           </div>
         </div>
       </footer>

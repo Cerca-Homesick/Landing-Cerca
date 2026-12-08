@@ -10,6 +10,10 @@
     { "source": "/eula/", "destination": "/index.html" },
     { "source": "/support", "destination": "/index.html" },
     { "source": "/support/", "destination": "/index.html" },
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/privacy/", "destination": "/index.html" },
+    { "source": "/privacidad", "destination": "/index.html" },
+    { "source": "/privacidad/", "destination": "/index.html" },
     { "source": "/i/:code", "destination": "/i/index.html" }
   ]
 }

@@ -9,6 +9,7 @@ import { detectLang } from './i18n'
 import { LangProvider } from './LangProvider'
 import Eula from './Eula'
 import Support from './Support'
+import Privacy from './Privacy'
 
 const params = new URLSearchParams(window.location.search)
 const confirmed = params.get(SIGNUP_PARAM) === SIGNUP_VALUE
@@ -35,6 +36,8 @@ if (confirmed && window.parent !== window) {
           <Eula />
         ) : /^\/support\/?$/.test(window.location.pathname) ? (
           <Support />
+        ) : /^\/privac(?:y|idad)\/?$/.test(window.location.pathname) ? (
+          <Privacy />
         ) : (
           <App confirmed={confirmed} />
         )}

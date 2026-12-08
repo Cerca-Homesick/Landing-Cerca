@@ -82,3 +82,9 @@
     background: var(--tint-hover);
   }
 }
+button.eula-back {
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
