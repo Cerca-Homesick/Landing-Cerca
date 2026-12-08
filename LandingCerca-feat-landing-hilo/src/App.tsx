@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Album } from './components/Album'
 import { Envelope } from './components/Envelope'
 import { Flight } from './components/Flight'
@@ -87,6 +87,20 @@ function Clouds() {
 function Journey() {
   const journeyRef = useRef<HTMLElement>(null)
   const ticketRef = useRef<HTMLDivElement>(null)
+
+  // Botón flotante: aparece cuando el del inicio sale de pantalla y se esconde frente al sobre final.
+  const [floatingCta, setFloatingCta] = useState(false)
+  useEffect(() => {
+    // Se esconde mientras se ve otro botón de la lista o el pie (no tapa los enlaces).
+    const targets = [...document.querySelectorAll('main .btn--primary, .ticket, .footer')]
+    const seen = new Map<Element, boolean>(targets.map((el) => [el, el.matches('.hero *')]))
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) seen.set(e.target, e.isIntersecting)
+      setFloatingCta(![...seen.values()].some(Boolean))
+    })
+    for (const el of seen.keys()) io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   // El botón final late una sola vez cuando el sobre entra en pantalla.
   useEffect(() => {
@@ -237,6 +251,12 @@ function Journey() {
           </section>
 
         </div>
+      <div className={`floating-cta${floatingCta ? ' is-shown' : ''}`} inert={!floatingCta}>
+        <WaitlistButton location="floating" variant="final">
+          {t.final.cta}
+          <span className="btn__arrow" aria-hidden="true">→</span>
+        </WaitlistButton>
+      </div>
       </main>
 
       <footer className="footer">

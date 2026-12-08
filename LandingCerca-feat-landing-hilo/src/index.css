@@ -20,13 +20,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: 'Instrument Serif';
-  src: url('./assets/fonts/InstrumentSerif-400-italic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
   font-family: 'Caveat';
   src: url('./assets/fonts/caveat-latin-600-normal.woff2') format('woff2');
   font-weight: 600;
@@ -71,7 +64,8 @@
   --radius-round: 50%;
 
   --display: 'Archivo Black', 'Arial Black', sans-serif;
-  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  /* La serif de la app (Instrument Serif está prohibida en CERCA). Iowan viene con iOS y macOS. */
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --hand: 'Caveat', 'Bradley Hand', cursive;
 
@@ -186,8 +180,8 @@ body::after {
   font-family: var(--serif);
   font-style: italic;
   color: var(--deep);
-  font-size: clamp(1.7rem, 1.1rem + 2vw, 2.7rem);
-  line-height: 1.04;
+  font-size: clamp(1.55rem, 1rem + 1.8vw, 2.45rem); /* Iowan es más ancha: ×0.9, como en la app. */
+  line-height: 1.12;
 }
 .hand {
   font-family: var(--hand);
@@ -320,18 +314,28 @@ body::after {
 .btn--primary {
   min-height: 56px;
   padding: 0 30px;
-  background: var(--ink);
+  background: var(--tomato);
   color: var(--beige);
-  box-shadow: var(--shadow-1);
+  box-shadow: 0 2px 0 #7a2a1d, var(--shadow-1);
 }
 /* El botón final: rojo de correo aéreo, más grande, con flecha. */
 .btn--final {
-  min-height: 64px;
-  padding: 0 36px;
+  min-height: 60px;
+  max-width: 100%;
+  padding: 0 24px;
   background: var(--tomato);
   color: var(--beige);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
+  white-space: normal;
+  text-align: center;
   box-shadow: 0 2px 0 #7a2a1d, var(--shadow-1);
+}
+@media (min-width: 721px) {
+  .btn--final {
+    min-height: 64px;
+    padding: 0 36px;
+    font-size: 1.15rem;
+  }
 }
 .btn__arrow {
   transition: translate 0.2s var(--ease-out);
@@ -357,6 +361,46 @@ body::after {
   0% { scale: 1; box-shadow: 0 2px 0 #7a2a1d, var(--shadow-1), 0 0 0 0 #bb443066; }
   40% { scale: 1.06; }
   100% { scale: 1; box-shadow: 0 2px 0 #7a2a1d, var(--shadow-1), 0 0 0 18px #bb443000; }
+}
+/* Botón flotante de la lista de espera: siempre a mano mientras se recorre la página. */
+.floating-cta {
+  position: fixed;
+  z-index: 20;
+  inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  opacity: 0;
+  translate: 0 24px;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-out), translate 0.35s var(--ease-out);
+}
+.floating-cta.is-shown {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.floating-cta .btn {
+  width: 100%;
+  box-shadow: 0 2px 0 #7a2a1d, 0 12px 28px -8px #12263a99;
+}
+@media (min-width: 721px) {
+  .floating-cta {
+    inset: auto 24px 24px auto;
+  }
+  .floating-cta .btn {
+    width: auto;
+  }
+}
+/* Un empujón cada 7 s, tres veces, y luego queda quieto. */
+@media (prefers-reduced-motion: no-preference) {
+  .floating-cta.is-shown .btn {
+    animation: cta-nudge 7s var(--ease-out) 1.5s 3;
+  }
+}
+@keyframes cta-nudge {
+  0%, 88%, 100% { scale: 1; }
+  91% { scale: 1.07; }
+  94% { scale: 0.98; }
+  97% { scale: 1.03; }
 }
 .ticket__note {
   margin: -10px 0 0;
@@ -415,7 +459,7 @@ body::after {
 }
 @media (hover: hover) and (pointer: fine) {
   .btn--primary:hover {
-    background: var(--ink-hover);
+    background: #a63b29;
   }
   .btn--small:hover,
   .flip-btn:hover,
@@ -903,8 +947,8 @@ body::after {
   font-family: var(--serif);
   font-style: italic;
   color: var(--deep);
-  font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.4rem);
-  line-height: 1.04;
+  font-size: clamp(1.9rem, 1.35rem + 2vw, 3.05rem); /* Iowan es más ancha: ×0.9, como en la app. */
+  line-height: 1.12;
   text-wrap: balance;
 }
 .scene {
@@ -1391,15 +1435,14 @@ body::after {
   color: #12263acc;
   rotate: 14deg;
 }
-/* ───────── Pie: el reverso de una postal ───────── */
+/* ───────── Pie: el reverso de una postal (móvil primero) ───────── */
 .footer {
   background: var(--deep);
-  padding-block: 0 calc(32px + env(safe-area-inset-bottom, 0px));
+  padding-block: 0 calc(24px + env(safe-area-inset-bottom, 0px));
 }
 .footer__card {
   position: relative;
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
   background: var(--cream);
   color: var(--ink);
   border-radius: var(--radius-sheet);
@@ -1416,23 +1459,23 @@ body::after {
 }
 .footer__note,
 .footer__address {
-  padding: 40px 32px 28px;
+  padding: 32px 22px 24px;
 }
 .footer__note {
   display: grid;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto auto 1fr;
   align-content: start;
   gap: 10px;
 }
 .footer__signoff {
   margin: 0;
-  font: 400 2rem/1.1 var(--hand);
+  font: 400 clamp(1.7rem, 1.4rem + 1.2vw, 2rem)/1.1 var(--hand);
   color: var(--tomato);
 }
 .footer__names {
   margin: 0;
   max-width: 46ch;
-  font: 1.05rem/1.5 'Iowan Old Style', Georgia, serif;
+  font: 1rem/1.55 'Iowan Old Style', Georgia, serif;
 }
 .footer__names a {
   color: inherit;
@@ -1441,14 +1484,9 @@ body::after {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
-@media (hover: hover) {
-  .footer__names a:hover {
-    color: var(--tomato);
-  }
-}
 .footer__ps {
   margin: 6px 0 0;
-  font: 400 1.35rem/1.25 var(--hand);
+  font: 400 1.3rem/1.25 var(--hand);
 }
 .footer__ps a {
   color: var(--tomato);
@@ -1463,22 +1501,25 @@ body::after {
 .footer__copyright span + span {
   margin-left: 0.35em;
 }
-/* La mitad de la dirección: línea divisoria y renglones, como una postal. */
+/* La mitad de la dirección: renglones y matasellos, como una postal. */
 .footer__address {
-  position: relative;
   display: grid;
-  align-content: start;
+  grid-template-columns: 1fr auto;
+  align-items: start;
   gap: 18px;
-  border-left: 1.5px solid var(--divider);
+  border-top: 1.5px dashed var(--divider);
+  padding-top: 24px;
 }
 .footer__mark {
-  justify-self: end;
-  width: 92px;
+  grid-column: 2;
+  grid-row: 1;
+  width: 64px;
   color: var(--deep);
   opacity: 0.75;
   rotate: -8deg;
 }
 .footer__links {
+  grid-row: 1;
   display: grid;
 }
 .footer__links a {
@@ -1488,44 +1529,43 @@ body::after {
   padding-bottom: 6px;
   border-bottom: 1.5px solid var(--hairline);
   color: var(--ink);
-  font: 400 1.5rem/1 var(--hand);
+  font: 400 1.45rem/1 var(--hand);
   text-decoration: none;
   transition: color 160ms var(--ease-out);
 }
-@media (hover: hover) {
-  .footer__links a:hover {
-    color: var(--tomato);
-  }
-}
-.footer__links a:focus-visible {
+.footer__links a:focus-visible,
+.footer__names a:focus-visible,
+.footer__ps a:focus-visible {
   outline: 2px solid var(--tomato);
   outline-offset: 2px;
   border-radius: var(--radius-focus);
 }
-@media (max-width: 720px) {
+@media (hover: hover) {
+  .footer__links a:hover,
+  .footer__names a:hover {
+    color: var(--tomato);
+  }
+}
+@media (min-width: 721px) {
   .footer__card {
-    grid-template-columns: 1fr;
-  }
-  .footer__address {
-    border-left: 0;
-    border-top: 1.5px dashed var(--divider);
-    padding-top: 24px;
-  }
-  .footer__address {
-    grid-template-columns: 1fr auto;
-    align-items: start;
-  }
-  .footer__mark {
-    grid-column: 2;
-    grid-row: 1;
-    width: 68px;
-  }
-  .footer__links {
-    grid-row: 1;
+    grid-template-columns: 1.4fr 1fr;
   }
   .footer__note,
   .footer__address {
-    padding-inline: 22px;
+    padding: 40px 32px 28px;
+  }
+  .footer__address {
+    grid-template-columns: 1fr;
+    border-top: 0;
+    border-left: 1.5px solid var(--divider);
+  }
+  .footer__mark {
+    grid-column: 1;
+    justify-self: end;
+    width: 92px;
+  }
+  .footer__links {
+    grid-row: 2;
   }
 }
 
